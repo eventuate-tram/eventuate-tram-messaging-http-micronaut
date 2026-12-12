@@ -10,7 +10,7 @@ dependencyManagement {
 
 dependencies {
 
-    compile project(":eventuate-tram-consumer-http-common")
+    compile "io.eventuate.messaging.http:eventuate-tram-consumer-http-common:$eventuateTramMessagingHttpVersion"
 
     compile 'io.github.resilience4j:resilience4j-circuitbreaker:1.2.0'
     compile 'io.github.resilience4j:resilience4j-retry:1.2.0'
@@ -35,8 +35,8 @@ dependencies {
     testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine"
     testRuntimeOnly 'io.micronaut.sql:micronaut-jdbc-hikari'
 
-    testImplementation "io.eventuate.common:eventuate-common-micronaut-data-jdbc:$eventuateCommonVersion"
-    testImplementation "io.eventuate.tram.core:eventuate-tram-micronaut-producer-jdbc:$eventuateTramVersion"
+    testImplementation "io.eventuate.common.micronaut:eventuate-common-micronaut-data-jdbc:$eventuateCommonMicronautVersion"
+    testImplementation "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-producer-jdbc:$eventuateTramMicronautVersion"
     testImplementation "io.eventuate.util:eventuate-util-test:$eventuateUtilVersion"
 }
 

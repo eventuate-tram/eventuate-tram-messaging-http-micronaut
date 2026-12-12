@@ -1,0 +1,14 @@
+include 'eventuate-tram-consumer-http-micronaut'
+
+rootProject.name = 'eventuate-tram-messaging-http-micronaut'
+
+// The local repository that Eventuate builds deploy to and read from. It is set here, not in gradle.properties,
+// so that no home directory is committed. -PdeployUrl=... and -PeventuateMavenRepoUrl=... override it.
+def testDeployUrl = "file://${System.getProperty('user.home')}/.m2/testdeploy"
+
+gradle.beforeProject { project ->
+    if (!project.hasProperty("deployUrl"))
+        project.ext.deployUrl = testDeployUrl
+    if (!project.hasProperty("eventuateMavenRepoUrl"))
+        project.ext.eventuateMavenRepoUrl = "${testDeployUrl},https://snapshots.repositories.eventuate.io/repository"
+}
