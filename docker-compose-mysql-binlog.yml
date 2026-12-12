@@ -30,11 +30,7 @@ services:
       - MYSQL_PASSWORD=mysqlpw
 
   proxy:
-    build:
-      context: ./eventuate-tram-messaging-proxy-service/
-      args:
-        proxyServiceVersion: ${PROXY_SERVICE_VERSION}
-    image: eventuateio/eventuate-tram-http-proxy-service:$DOCKER_IMAGE_TAG
+    image: eventuateio/eventuate-tram-http-proxy-service:${EVENTUATE_TRAM_HTTP_PROXY_IMAGE_VERSION}
     ports:
       - "8098:8080"
     depends_on:
@@ -47,10 +43,7 @@ services:
       EVENTUATE_LOCAL_KAFKA_CONSUMER_PROPERTIES_SESSION_TIMEOUT_MS: 6000
 
   proxy-follower:
-    build:
-      context: ./eventuate-tram-messaging-proxy-service/
-      args:
-        proxyServiceVersion: ${PROXY_SERVICE_VERSION}
+    image: eventuateio/eventuate-tram-http-proxy-service:${EVENTUATE_TRAM_HTTP_PROXY_IMAGE_VERSION}
     ports:
       - "8097:8080"
     depends_on:
