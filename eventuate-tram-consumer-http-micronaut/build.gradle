@@ -11,7 +11,7 @@ dependencies {
     api "io.micronaut:micronaut-http-client"
     api "io.micronaut:micronaut-jackson-databind"
 
-    api "io.eventuate.tram.core:eventuate-tram-spring-consumer-common:$eventuateTramVersion"
+    api "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-consumer-common:$eventuateTramMicronautVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut.validation:micronaut-validation-processor"
