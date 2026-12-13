@@ -3,6 +3,7 @@ package io.eventuate.tram.consumer.http;
 import io.eventuate.tram.consumer.http.common.HttpMessage;
 import io.eventuate.tram.messaging.common.MessageImpl;
 import io.eventuate.tram.messaging.consumer.MessageHandler;
+import io.micronaut.http.annotation.Body;
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.http.annotation.Post;
 
@@ -16,7 +17,7 @@ public class EventuateTramHttpMessageController {
   private ConcurrentMap<String, MessageHandler> messageHandlers = new ConcurrentHashMap<>();
 
   @Post(value = "/messages/{subscriptionInstanceId}")
-  public void messageReceived(HttpMessage httpMessage, String subscriptionInstanceId) {
+  public void messageReceived(@Body HttpMessage httpMessage, String subscriptionInstanceId) {
     Optional
             .ofNullable(messageHandlers.get(subscriptionInstanceId))
             .ifPresent(messageHandler ->

@@ -1,6 +1,6 @@
 package io.eventuate.tram.consumer.http;
 
-import io.eventuate.common.jdbc.EventuateTransactionTemplate;
+import io.eventuate.common.database.jdbc.EventuateTransactionTemplate;
 import io.eventuate.tram.consumer.common.MessageConsumerImplementation;
 import io.eventuate.tram.messaging.common.Message;
 import io.eventuate.tram.messaging.producer.MessageBuilder;
@@ -9,12 +9,12 @@ import io.eventuate.util.test.async.Eventually;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.retry.Retry;
 import io.micronaut.context.annotation.Value;
-import io.micronaut.test.annotation.MicronautTest;
-import org.junit.Assert;
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.io.File;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -26,8 +26,8 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 @MicronautTest(transactional = false)
 public class HttpConsumerTest {
@@ -89,11 +89,11 @@ public class HttpConsumerTest {
   public void testPersistence() throws InterruptedException, IOException {
     eventuateTramHttpMessageConsumer.subscribe(subscriberId, Collections.singleton(channel), messages::add);
 
-    Assert.assertTrue(isProxyAvailable());
+    Assertions.assertTrue(isProxyAvailable());
     executeScript("stop-proxies.sh");
-    Eventually.eventually(() -> Assert.assertFalse(isProxyAvailable()));
+    Eventually.eventually(() -> Assertions.assertFalse(isProxyAvailable()));
     executeScript("start-proxy.sh");
-    Eventually.eventually(() -> Assert.assertTrue(isProxyAvailable()));
+    Eventually.eventually(() -> Assertions.assertTrue(isProxyAvailable()));
 
     sendMessage();
     assertMessage();
@@ -103,14 +103,14 @@ public class HttpConsumerTest {
   public void testFollowingSubscription() throws InterruptedException, IOException {
     eventuateTramHttpMessageConsumer.subscribe(subscriberId, Collections.singleton(channel), messages::add);
 
-    Assert.assertTrue(isProxyAvailable());
+    Assertions.assertTrue(isProxyAvailable());
     executeScript("stop-proxy.sh");
-    Eventually.eventually(() -> Assert.assertFalse(isProxyAvailable()));
+    Eventually.eventually(() -> Assertions.assertFalse(isProxyAvailable()));
 
     sendMessage();
     assertMessage();
     executeScript("start-proxy.sh");
-    Eventually.eventually(() -> Assert.assertTrue(isProxyAvailable()));
+    Eventually.eventually(() -> Assertions.assertTrue(isProxyAvailable()));
   }
 
   @Test
@@ -128,7 +128,7 @@ public class HttpConsumerTest {
 
     Message message = messages.poll(30, TimeUnit.SECONDS);
 
-    Assert.assertNull(message);
+    Assertions.assertNull(message);
   }
 
   @Test
@@ -147,7 +147,7 @@ public class HttpConsumerTest {
 
     Message message = messages.poll(30, TimeUnit.SECONDS);
 
-    Assert.assertNull(message);
+    Assertions.assertNull(message);
 
     this.eventuateTramHttpMessageConsumer.subscribe(subscriberId, Collections.singleton(channel), messages::add);
 
@@ -156,10 +156,10 @@ public class HttpConsumerTest {
 
   private void assertMessage() throws InterruptedException {
     Message message = messages.poll(30, TimeUnit.SECONDS);
-    Assert.assertNotNull(message);
-    Assert.assertEquals(id, message.getId());
-    Assert.assertEquals(payload, message.getPayload());
-    Assert.assertEquals(channel, message.getRequiredHeader(Message.DESTINATION));
+    Assertions.assertNotNull(message);
+    Assertions.assertEquals(id, message.getId());
+    Assertions.assertEquals(payload, message.getPayload());
+    Assertions.assertEquals(channel, message.getRequiredHeader(Message.DESTINATION));
   }
 
   private void executeScript(String script) throws IOException, InterruptedException {

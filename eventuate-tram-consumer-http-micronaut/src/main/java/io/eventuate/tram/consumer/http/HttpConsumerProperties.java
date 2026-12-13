@@ -2,31 +2,24 @@ package io.eventuate.tram.consumer.http;
 
 import io.micronaut.context.annotation.Value;
 
-import javax.annotation.Nullable;
-
 public class HttpConsumerProperties {
 
-  @Nullable
-  @Value("${eventuate.http.consumer.heartbeat.interval}")
+  @Value("${eventuate.http.consumer.heartbeat.interval:5000}")
   private int heartBeatInterval = 5000;
 
   @Value("${eventuate.http.consumer.base.url}")
   private String httpConsumerBaseUrl;
 
-  @Nullable
-  @Value("${eventuate.http.consumer.request.circuit.breaker.calls}")
+  @Value("${eventuate.http.consumer.request.circuit.breaker.calls:3}")
   private int requestCircuitBreakerCalls = 3;
 
-  @Nullable
-  @Value("${eventuate.http.consumer.request.circuit.breaker.timeout}")
+  @Value("${eventuate.http.consumer.request.circuit.breaker.timeout:3000}")
   private int requestCircuitBreakerTimeout=3000;
 
-  @Nullable
-  @Value("${eventuate.http.consumer.retry.requests}")
+  @Value("${eventuate.http.consumer.retry.requests:3}")
   private int retryRequests = 3;
 
-  @Nullable
-  @Value("${eventuate.http.consumer.retry.request.timeout}")
+  @Value("${eventuate.http.consumer.retry.request.timeout:500}")
   private int retryRequestTimeout = 500;
 
   public int getHeartBeatInterval() {
